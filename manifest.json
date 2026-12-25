@@ -1,0 +1,24 @@
+{
+  "name": "bagher 둠스데이 프레퍼",
+  "short_name": "bagher",
+  "description": "정전·단절 2~3주를 버티는 체크리스트 · 인원×일수 자동 계산 · 블랙아웃/SOS · 비상 카드",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#E6E5E0",
+  "theme_color": "#2E3229",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
