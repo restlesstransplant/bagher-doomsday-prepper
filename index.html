@@ -914,6 +914,11 @@
         <button type="button" class="tool-btn sos-btn" id="sosBtn">SOS 신호</button>
         <button type="button" class="tool-btn" id="quickCardBtn">비상 카드</button>
       </div>
+      <div style="margin-top:8px;">
+        <button type="button" class="tool-btn" id="installAppBtn" style="width:100%;display:none;background:rgba(221,210,188,0.14);color:#EAE0CA;border-color:rgba(221,210,188,0.35);font-weight:700;letter-spacing:0.04em;">
+          ＋ 홈 화면에 앱으로 추가 (오프라인 사용)
+        </button>
+      </div>
     </section>
 
     <!-- Primary Tabs -->
@@ -1055,6 +1060,28 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div id="installGuideOverlay" class="overlay overlay-card-bg hidden" role="dialog" aria-label="홈 화면에 추가 안내">
+    <div class="wallet-card">
+      <div class="wc-head">
+        <span class="wc-brand">홈 화면에 앱으로 추가</span>
+        <span class="wc-tag">OFFLINE</span>
+      </div>
+      <div class="wc-row">
+        <span class="wc-label">아이폰 · 사파리(Safari)</span>
+        <span class="wc-val">화면 아래 공유 버튼(□↑) 누른 뒤 → '홈 화면에 추가' 선택</span>
+      </div>
+      <div class="wc-row">
+        <span class="wc-label">안드로이드 · 크롬(Chrome)</span>
+        <span class="wc-val">오른쪽 위 메뉴(⋮) → '앱 설치' 또는 '홈 화면에 추가' 선택</span>
+      </div>
+      <div class="wc-row">
+        <span class="wc-label">효과</span>
+        <span class="wc-val">링크 다시 찾을 필요 없이 아이콘으로 바로 열고, 인터넷 끊겨도 작동해요.</span>
+      </div>
+      <button type="button" class="btn btn-khaki" id="closeInstallGuideBtn" style="margin-top:4px;">닫기</button>
+    </div>
+  </div>
 
   <script>
     const CATS = [
@@ -1614,6 +1641,42 @@
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
     }
+
+    (function () {
+      const btn = document.getElementById('installAppBtn');
+      const guide = document.getElementById('installGuideOverlay');
+      const closeBtn = document.getElementById('closeInstallGuideBtn');
+      if (!btn) return;
+
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (isStandalone) return;
+
+      let deferredPrompt = null;
+      btn.style.display = 'block';
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredPrompt = null;
+        btn.style.display = 'none';
+      });
+
+      btn.addEventListener('click', async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          try { await deferredPrompt.userChoice; } catch (_) {}
+          deferredPrompt = null;
+          return;
+        }
+        guide.classList.remove('hidden');
+      });
+
+      if (closeBtn) closeBtn.addEventListener('click', () => guide.classList.add('hidden'));
+      if (guide) guide.addEventListener('click', (e) => { if (e.target === guide) guide.classList.add('hidden'); });
+    })();
   </script>
 </body>
 </html>
