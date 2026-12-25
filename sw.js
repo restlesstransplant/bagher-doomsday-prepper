@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bagher-prepper-v3';
+const CACHE_NAME = 'bagher-prepper-v4';
 const ASSETS = [
   './',
   './index.html',
